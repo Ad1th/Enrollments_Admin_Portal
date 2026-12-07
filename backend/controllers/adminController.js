@@ -62,7 +62,8 @@ const candidatesPipeline = (match) => [
 const listCandidates = (forcedDomain) => async (req, res) => {
   try {
     const domain = forcedDomain || (req.query.domain !== "All" && req.query.domain);
-    const match = { admin: { $ne: true } };
+    // Admins who applied (picked a domain) are candidates too.
+    const match = { $or: [{ admin: { $ne: true } }, { "domain.0": { $exists: true } }] };
     if (domain) match.domain = domain;
 
     const page = Math.max(parseInt(req.query.page) || 1, 1);
