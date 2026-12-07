@@ -1,7 +1,3 @@
-src/
-public/
-index.html
-vite.config.js
 eslint.config.js
 dist/
 node_modules/

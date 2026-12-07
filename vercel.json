@@ -1,12 +1,23 @@
 {
   "version": 2,
   "builds": [
-    {
-      "src": "backend/server.js",
-      "use": "@vercel/node"
-    }
+    { "src": "backend/server.js", "use": "@vercel/node" },
+    { "src": "package.json", "use": "@vercel/static-build", "config": { "distDir": "dist" } }
   ],
-  "rewrites": [
-    { "source": "/(.*)", "destination": "backend/server.js" }
+  "build": {
+    "env": { "VITE_API_URL": "https://mfc-admin-portal-be-prod.vercel.app" }
+  },
+  "routes": [
+    {
+      "src": "/(.*\\.[A-Za-z0-9]+)",
+      "has": [{ "type": "host", "value": "mfc-admin-portal-fe-prod.vercel.app" }],
+      "dest": "/$1"
+    },
+    {
+      "src": "/(.*)",
+      "has": [{ "type": "host", "value": "mfc-admin-portal-fe-prod.vercel.app" }],
+      "dest": "/index.html"
+    },
+    { "src": "/(.*)", "dest": "/backend/server.js" }
   ]
 }
