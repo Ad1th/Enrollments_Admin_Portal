@@ -32,6 +32,7 @@ const candidatesPipeline = (match) => [
   {
     $project: {
       password: 0,
+      adminPassword: 0,
       refreshToken: 0,
       prevAccessToken: 0,
       emailToken: 0,
